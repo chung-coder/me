@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const modules = import.meta.glob("/src/content/blog/*.md", { eager: true });
+const posts = Object.entries(modules).map(([path, module]) => ({
+  slug: path.split("/").pop().replace(/\.md$/, ""),
+  module,
+}));
+
+export function getStaticPaths() {
+  return posts.map(({ slug, module }) => ({
+    params: { slug },
+    props: { post: module, slug },
+  }));
+}
+
+const { post, slug } = Astro.props;
+const Content = post.default;
+const date = new Date(post.frontmatter.pubDate);
+---
+<BaseLayout title={`${post.frontmatter.title} | Ting-Chen Yen`} description={post.frontmatter.description}>
+  <main>
+    <article class="article">
+      <a class="back-link" href="/blog/">← Back to all articles</a>
+      <header class="article-header">
+        <div class="post-meta">
+          <a class="category-pill" href={`/blog/category/${post.frontmatter.categorySlug}/`}>{post.frontmatter.category}</a>
+          <time datetime={date.toISOString()}>{date.toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric" })}</time>
+        </div>
+        <h1>{post.frontmatter.title}</h1>
+        <p class="lede">{post.frontmatter.description}</p>
+      </header>
+      <div class="article-content"><Content /></div>
+    </article>
+  </main>
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const modules = import.meta.glob("/src/content/blog/*.md", { eager: true });
+const posts = Object.entries(modules)
+  .map(([path, module]) => ({
+    slug: path.split("/").pop().replace(/\.md$/, ""),
+    frontmatter: module.frontmatter,
+  }))
+  .filter((post) => post.frontmatter?.draft !== true)
+  .sort((a, b) => new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime());
+
+const categories = [
+  { label: "AI & Skills", slug: "ai-skills" },
+  { label: "EIT Digital", slug: "eit-digital" },
+  { label: "Technology", slug: "technology" },
+  { label: "Travel Journal", slug: "travel" },
+  { label: "Books & Thoughts", slug: "books" },
+];
+---
+<BaseLayout title="Blog | Ting-Chen Yen" description="Notes on AI skills, cloud engineering, EIT Digital, technology, travel, and books.">
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Writing & ideas</p>
+      <h1>Notes from my<br />learning journey.</h1>
+      <p class="lede">A collection of things I'm learning and building — from AI skills and cloud infrastructure to software, books, and occasional travel notes.</p>
+      <div class="category-list">
+        {categories.map((category) => <a class="category-link" href={`/blog/category/${category.slug}/`}>{category.label}</a>)}
+      </div>
+    </section>
+    <section>
+      <h2 class="section-heading">Latest articles</h2>
+      <div class="post-list">
+        {posts.map((post) => (
+          <a class="post-card" href={`/blog/${post.slug}/`}>
+            <div class="post-meta">
+              <span class="category-pill">{post.frontmatter.category}</span>
+              <time datetime={new Date(post.frontmatter.pubDate).toISOString()}>{new Date(post.frontmatter.pubDate).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" })}</time>
+            </div>
+            <h2>{post.frontmatter.title}</h2>
+            <p>{post.frontmatter.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

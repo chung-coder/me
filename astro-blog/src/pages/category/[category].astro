@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const modules = import.meta.glob("/src/content/blog/*.md", { eager: true });
+const posts = Object.entries(modules).map(([path, module]) => ({
+  slug: path.split("/").pop().replace(/\.md$/, ""),
+  frontmatter: module.frontmatter,
+}));
+const categoryNames = {
+  "ai-skills": "AI & Skills",
+  "eit-digital": "EIT Digital",
+  technology: "Technology",
+  travel: "Travel Journal",
+  books: "Books & Thoughts",
+};
+
+export function getStaticPaths() {
+  return Object.keys(categoryNames).map((category) => ({
+    params: { category },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const title = categoryNames[category];
+const filteredPosts = posts
+  .filter((post) => post.frontmatter?.draft !== true && post.frontmatter?.categorySlug === category)
+  .sort((a, b) => new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime());
+---
+<BaseLayout title={`${title} | Ting-Chen Yen Blog`} description={`Articles filed under ${title}.`}>
+  <main>
+    <section class="hero">
+      <a class="back-link" href="/blog/">← All articles</a>
+      <p class="eyebrow">Category</p>
+      <h1>{title}</h1>
+    </section>
+    <div class="post-list">
+      {filteredPosts.length ? filteredPosts.map((post) => (
+        <a class="post-card" href={`/blog/${post.slug}/`}>
+          <div class="post-meta"><time datetime={new Date(post.frontmatter.pubDate).toISOString()}>{new Date(post.frontmatter.pubDate).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" })}</time></div>
+          <h2>{post.frontmatter.title}</h2>
+          <p>{post.frontmatter.description}</p>
+        </a>
+      )) : <p class="lede">No articles in this category yet. Check back soon.</p>}
+    </div>
+  </main>
+</BaseLayout>

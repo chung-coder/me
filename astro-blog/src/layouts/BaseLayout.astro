@@ -1,0 +1,27 @@
+---
+import "../styles/global.css";
+
+const { title = "Blog | Ting-Chen Yen", description = "Notes on AI, cloud, software, learning, and life." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fbfaf8" />
+    <title>{title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, "https://ting-chen.me").toString()} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Ting-Chen Yen</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Portfolio</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="site-footer">© {new Date().getFullYear()} Ting-Chen Yen · Built with Astro</footer>
+  </body>
+</html>
