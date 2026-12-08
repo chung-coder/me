@@ -64,6 +64,12 @@ const Navbar = () => {
               Contact
             </button>
             <a
+              href={`${process.env.PUBLIC_URL}/blog/`}
+              className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary-light"
+            >
+              Blog
+            </a>
+            <a
               href={`${process.env.PUBLIC_URL}/Ting-Chen-Yen_CV.pdf`}
               download
               className="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-dark"
@@ -159,6 +165,13 @@ const Navbar = () => {
               >
                 Contact
               </button>
+              <a
+                href={`${process.env.PUBLIC_URL}/blog/`}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block w-full text-left px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary-light hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+              >
+                Blog
+              </a>
               <a
                 href={`${process.env.PUBLIC_URL}/Ting-Chen-Yen_CV.pdf`}
                 download

@@ -1,0 +1,325 @@
+
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection(
+    'blog',
+    ({ data }) => data.draft !== true
+  );
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+---
+
+<Layout
+  title={`${post.data.title} | Ting-Chen Yen`}
+  description={post.data.description}
+>
+  <article class="article">
+    <a class="back-link" href="/blog/">← Back to Blog</a>
+
+    <header class="article-header">
+      <div class="post-meta">
+        <span class="category">{post.data.category}</span>
+        <time datetime={post.data.pubDate.toISOString()}>
+          {formatDate(post.data.pubDate)}
+        </time>
+      </div>
+
+      <h1>{post.data.title}</h1>
+      <p class="description">{post.data.description}</p>
+
+      {post.data.updatedDate && (
+        <p class="updated-date">
+          Updated on {formatDate(post.data.updatedDate)}
+        </p>
+      )}
+
+      {post.data.tags.length > 0 && (
+        <div class="tags">
+          {post.data.tags.map((tag) => <span>#{tag}</span>)}
+        </div>
+      )}
+    </header>
+
+    <div class="article-content">
+      <Content />
+    </div>
+
+    <footer class="article-footer">
+      <a href="/blog/">← Back to all articles</a>
+    </footer>
+  </article>
+</Layout>
+
+<style>
+  .article {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .back-link {
+    display: inline-block;
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 52px;
+    transition: color 0.2s ease;
+  }
+
+  .back-link:hover,
+  .article-footer a:hover {
+    color: #2563eb;
+  }
+
+  .article-header {
+    padding-bottom: 36px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 40px;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  .category {
+    color: #2563eb;
+    font-weight: 700;
+  }
+
+  .article-header h1 {
+    color: #242424;
+    font-size: clamp(34px, 6vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1.8px;
+    margin: 0 0 20px;
+  }
+
+  .description {
+    color: #777;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .updated-date {
+    color: #999;
+    font-size: 12px;
+    margin-top: 14px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .tags span {
+    color: #666;
+    background: #f5f5f5;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  /* Article typography */
+
+  .article-content {
+    color: #383838;
+    font-size: 16px;
+    line-height: 1.95;
+    overflow-wrap: break-word;
+  }
+
+  .article-content :global(h1),
+  .article-content :global(h2),
+  .article-content :global(h3),
+  .article-content :global(h4) {
+    color: #242424;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  .article-content :global(h1) {
+    font-size: 32px;
+    margin: 48px 0 20px;
+  }
+
+  .article-content :global(h2) {
+    font-size: 25px;
+    letter-spacing: -0.5px;
+    margin: 48px 0 18px;
+  }
+
+  .article-content :global(h3) {
+    font-size: 20px;
+    margin: 34px 0 14px;
+  }
+
+  .article-content :global(h4) {
+    font-size: 17px;
+    margin: 28px 0 12px;
+  }
+
+  .article-content :global(p) {
+    margin: 0 0 22px;
+  }
+
+  .article-content :global(a) {
+    color: #2563eb;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-content :global(a:hover) {
+    color: #1d4ed8;
+  }
+
+  .article-content :global(ul),
+  .article-content :global(ol) {
+    padding-left: 26px;
+    margin: 0 0 24px;
+  }
+
+  .article-content :global(li) {
+    padding-left: 5px;
+    margin-bottom: 8px;
+  }
+
+  .article-content :global(blockquote) {
+    margin: 32px 0;
+    padding: 4px 0 4px 22px;
+    border-left: 3px solid #2563eb;
+    color: #777;
+    font-style: italic;
+  }
+
+  .article-content :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .article-content :global(hr) {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 40px 0;
+  }
+
+  /* Code blocks */
+
+  .article-content :global(pre) {
+    overflow-x: auto;
+    padding: 22px;
+    margin: 28px 0;
+    background: #1f2937;
+    color: #f9fafb;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .article-content :global(pre code) {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    border: none;
+  }
+
+  .article-content :global(:not(pre) > code) {
+    font-family: monospace;
+    font-size: 0.88em;
+    color: #b42318;
+    background: #f5f5f5;
+    border-radius: 4px;
+    padding: 3px 6px;
+  }
+
+  /* Images */
+
+  .article-content :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 32px auto;
+    border-radius: 8px;
+  }
+
+  .article-content :global(figure) {
+    margin: 32px 0;
+  }
+
+  .article-content :global(figcaption) {
+    color: #999;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .article-footer {
+    border-top: 1px solid #eee;
+    margin-top: 56px;
+    padding-top: 28px;
+  }
+
+  .article-footer a {
+    color: #666;
+    font-size: 13px;
+    transition: color 0.2s ease;
+  }
+
+  @media (max-width: 600px) {
+    .back-link {
+      margin-bottom: 36px;
+    }
+
+    .article-header h1 {
+      letter-spacing: -1.2px;
+    }
+
+    .description {
+      font-size: 15px;
+    }
+
+    .article-content {
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .article-content :global(h2) {
+      font-size: 22px;
+    }
+
+    .article-content :global(h3) {
+      font-size: 18px;
+    }
+
+    .article-content :global(pre) {
+      padding: 16px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+  }
+</style>

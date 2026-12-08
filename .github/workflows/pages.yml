@@ -28,6 +28,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Astro dependencies
+        run: npm ci --prefix astro-blog
+
       - name: Run tests
         run: npm test -- --watch=false --passWithNoTests
 
@@ -35,6 +38,14 @@ jobs:
         run: npm run build
         env:
           CI: true
+
+      - name: Build Astro blog
+        run: npm run build --prefix astro-blog
+
+      - name: Copy Astro blog into portfolio build
+        run: |
+          mkdir -p build/blog
+          cp -R astro-blog/dist/. build/blog/
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
