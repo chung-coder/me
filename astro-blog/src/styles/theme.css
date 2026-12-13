@@ -1,0 +1,40 @@
+/* Register design tokens for Tailwind v4 */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  /* Brand colours from the logo, identical in both themes. */
+  --color-brand-coral: #ff5757;
+  --color-brand-teal: #99cccc;
+  --color-brand-mauve: #897373;
+  --color-brand-charcoal: #3d3a3a;
+  --font-app: var(--font-google-sans-code);
+}
+
+/* Light theme values */
+:root,
+[data-theme="light"] {
+  --background: #f7f1ea;
+  --foreground: #4d4d4d;
+  /* The logo coral, deepened so links stay readable on cream. */
+  --accent: #bc2c2c;
+  --accent-foreground: #ffffff;
+  --muted: #ece3da;
+  --muted-foreground: #756060;
+  --border: #e3d8cc;
+}
+
+/* Dark theme values */
+[data-theme="dark"] {
+  --background: #262323;
+  --foreground: #f7f1ea;
+  --accent: #ff5757;
+  --accent-foreground: #262323;
+  --muted: #3a3535;
+  --muted-foreground: #bfabab;
+  --border: #574a4a;
+}
