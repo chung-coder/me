@@ -1,0 +1,59 @@
+---
+import { useTranslations } from "@/i18n";
+
+type Props = { categories: string[] };
+
+const { categories } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+const buttons = [
+  { value: "", label: t.categories.all },
+  // Named categories always show; any other category appears once it's used.
+  ...[...new Set([...Object.keys(t.categories.names), ...categories])].map(
+    value => ({ value, label: t.categories.names[value] ?? value })
+  ),
+];
+---
+
+<div
+  id="category-filter"
+  class="flex flex-wrap gap-2 pt-8"
+  role="group"
+  aria-label={t.categories.filterLabel}
+>
+  {
+    buttons.map(({ value, label }) => (
+      <button
+        type="button"
+        class="focus-outline border-border hover:text-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground aria-pressed:border-accent rounded-full border px-4 py-1 text-sm"
+        data-filter={value}
+        aria-pressed={value === "" ? "true" : "false"}
+      >
+        {label}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  function initCategoryFilter() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(
+      "#category-filter button"
+    );
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+        buttons.forEach(other =>
+          other.setAttribute("aria-pressed", String(other === button))
+        );
+        document
+          .querySelectorAll<HTMLElement>("li[data-category]")
+          .forEach(post => {
+            post.hidden = !!selected && post.dataset.category !== selected;
+          });
+      });
+    });
+  }
+
+  // Runs on first load and after every view-transition navigation.
+  document.addEventListener("astro:page-load", initCategoryFilter);
+</script>

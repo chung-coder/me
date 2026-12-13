@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Card from "@/components/Card.astro";
+import Footer from "@/components/Footer.astro";
+import Pagination from "@/components/Pagination.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+import { getLocalePosts } from "@/utils/getLocalePosts";
+import { getSamePathTranslations } from "@/utils/getLocaleUrls";
+import { LOCALES, localeParam, toLocale } from "@/i18n/locales";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const pagesByLocale = await Promise.all(
+    LOCALES.map(async locale => {
+      const posts = await getLocalePosts(locale);
+      return { locale, posts: getSortedPosts(posts) };
+    })
+  );
+  // How many pages each language has, so the switcher never points at a 404.
+  const lastPages = Object.fromEntries(
+    pagesByLocale.map(({ locale, posts }) => [
+      locale,
+      Math.max(1, Math.ceil(posts.length / config.posts.perPage)),
+    ])
+  );
+
+  return pagesByLocale.flatMap(({ locale, posts }) =>
+    paginate(posts, {
+      params: { locale: localeParam(locale) },
+      props: { lastPages },
+      pageSize: config.posts.perPage,
+    })
+  );
+}) satisfies GetStaticPaths;
+
+const { page, lastPages } = Astro.props;
+
+const locale = toLocale(Astro.currentLocale);
+const samePath = getSamePathTranslations(Astro.url.pathname, locale);
+const translations = Object.fromEntries(
+  LOCALES.filter(target => page.currentPage <= lastPages[target]).map(
+    target => [target, samePath[target]]
+  )
+);
+const t = useTranslations(locale);
+---
+
+<Layout title={`${t.pages.postsTitle} | ${config.site.title}`} {translations}>
+  <Header {translations} />
+
+  <Breadcrumb />
+
+  <Main pageTitle={t.pages.postsTitle} pageDesc={t.pages.postsDesc}>
+    <ul>
+      {page.data.map(data => <Card {...data} />)}
+    </ul>
+  </Main>
+
+  <Pagination {page} />
+
+  <Footer noMarginTop={page.lastPage > 1} />
+</Layout>

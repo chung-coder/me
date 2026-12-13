@@ -1,0 +1,82 @@
+---
+import type { GetStaticPathsOptions } from "astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Main from "@/components/Main.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Card from "@/components/Card.astro";
+import Footer from "@/components/Footer.astro";
+import Pagination from "@/components/Pagination.astro";
+import { getUniqueTags } from "@/utils/getUniqueTags";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { slugifyAll } from "@/utils/slugify";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getLocalePosts } from "@/utils/getLocalePosts";
+import { LOCALES, localeParam, toLocale } from "@/i18n/locales";
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const byLocale = await Promise.all(
+    LOCALES.map(async locale => {
+      const posts = await getLocalePosts(locale);
+      return { locale, posts, tags: getUniqueTags(posts) };
+    })
+  );
+
+  return byLocale.flatMap(({ locale, posts, tags }) =>
+    tags.flatMap(({ tag, tagName }) => {
+      const tagPosts = getSortedPosts(
+        posts.filter(({ data }) => slugifyAll(data.tags).includes(tag))
+      );
+      // Languages that have a tag with the same slug.
+      const tagLocales = byLocale
+        .filter(entry => entry.tags.some(other => other.tag === tag))
+        .map(entry => entry.locale);
+
+      return paginate(tagPosts, {
+        params: { locale: localeParam(locale), tag },
+        props: { tagName, tagLocales },
+        pageSize: config.posts.perPage,
+      });
+    })
+  );
+}
+
+const { page, tagName, tagLocales } = Astro.props;
+
+const locale = toLocale(Astro.currentLocale);
+// Fall back to the other language's tag list when it lacks this tag.
+const translations = Object.fromEntries(
+  LOCALES.map(target => [
+    target,
+    getRelativeLocaleUrl(
+      target,
+      tagLocales.includes(target) ? `tags/${Astro.params.tag}/` : "tags/"
+    ),
+  ])
+);
+const t = useTranslations(locale);
+---
+
+<Layout
+  title={`${t.pages.tagTitle}: ${tagName} | ${config.site.title}`}
+  {translations}
+>
+  <Header {translations} />
+
+  <Breadcrumb />
+
+  <Main
+    pageTitle={`${t.pages.tagTitle}: ${tagName}`}
+    pageDesc={`${t.pages.tagDesc} "${tagName}".`}
+  >
+    <ul>
+      {page.data.map(data => <Card {...data} />)}
+    </ul>
+  </Main>
+
+  <Pagination {page} />
+
+  <Footer noMarginTop={page.lastPage > 1} />
+</Layout>

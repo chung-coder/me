@@ -1,0 +1,138 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import IconRss from "@/assets/icons/IconRss.svg";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Socials from "@/components/Socials.astro";
+import Card from "@/components/Card.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import CategoryFilter from "@/components/CategoryFilter.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getLocalePosts } from "@/utils/getLocalePosts";
+import { getRssPath } from "@/utils/getLocaleUrls";
+import { localeStaticPaths, toLocale } from "@/i18n/locales";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+export const getStaticPaths = localeStaticPaths;
+
+const { socials, posts: postsConfig } = config;
+
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const posts = await getLocalePosts(locale);
+const sortedPosts = getSortedPosts(posts);
+const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
+const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const homePath = getRelativeLocaleUrl(locale, "");
+const rssPath = getRssPath(locale);
+const categories = [...new Set(sortedPosts.map(({ data }) => data.category))];
+---
+
+<Layout title={`${t.site.blog} | ${config.site.title}`}>
+  <Header />
+  <main
+    id="main-content"
+    data-layout="index"
+    data-home-path={homePath}
+    class="app-layout my-1"
+  >
+    <section id="hero" class="border-border border-b pt-8 pb-6">
+      <div class="mt-4 flex items-center gap-3 sm:mt-8">
+        <p class="text-accent text-sm font-bold tracking-widest">
+          {t.home.eyebrow}
+        </p>
+        <a
+          target="_blank"
+          href={rssPath}
+          aria-label="RSS Feed"
+          title="RSS Feed"
+        >
+          <IconRss
+            width={16}
+            height={16}
+            class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
+          />
+          <span class="sr-only">RSS Feed</span>
+        </a>
+      </div>
+      <h1 class="my-4 text-3xl font-bold text-balance sm:text-4xl">
+        {t.home.heading}
+      </h1>
+
+      <p>{t.home.intro}</p>
+      {
+        socials.length > 0 && (
+          <div class="mt-4 flex max-sm:flex-col sm:items-center">
+            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
+              {t.home.socialLinks}:
+            </div>
+            <Socials />
+          </div>
+        )
+      }
+    </section>
+
+    <CategoryFilter {categories} />
+
+    {sortedPosts.length === 0 && <p class="py-12">{t.home.noPosts}</p>}
+
+    {
+      featuredPosts.length > 0 && (
+        <section
+          id="featured"
+          class:list={[
+            "pt-12 pb-6",
+            { "border-border border-b": recentPosts.length > 0 },
+          ]}
+        >
+          <h2 class="text-2xl font-semibold tracking-wide">
+            {t.home.featured}
+          </h2>
+          <ul>
+            {featuredPosts.map(data => (
+              <Card variant="h3" {...data} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      recentPosts.length > 0 && (
+        <section id="recent-posts" class="pt-12 pb-6">
+          <h2 class="text-2xl font-semibold tracking-wide">
+            {t.home.recentPosts}
+          </h2>
+          <ul>
+            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
+              <Card variant="h3" {...data} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="my-8 text-center">
+      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+        {t.home.allPosts}
+        <IconArrowRight class="inline-block rtl:-rotate-180" />
+      </LinkButton>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
+      ?.dataset;
+    const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+    if (indexLayout?.layout) {
+      sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
+    }
+  });
+</script>

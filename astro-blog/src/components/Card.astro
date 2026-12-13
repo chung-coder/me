@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { toTransitionName } from "@/utils/toTransitionName";
+import Datetime from "./Datetime.astro";
+import { useTranslations } from "@/i18n";
+
+type Props = {
+  variant?: "h2" | "h3";
+} & CollectionEntry<"posts">;
+
+const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+
+const { title, description, category, ...props } = data;
+const t = useTranslations(Astro.currentLocale);
+const categoryName = t.categories.names[category] ?? category;
+---
+
+<li class="my-6" data-category={category}>
+  <a
+    href={getPostUrl(id, filePath, Astro.currentLocale)}
+    class:list={[
+      "text-accent inline-block text-lg font-medium",
+      "decoration-dashed underline-offset-4 hover:underline",
+      "focus-visible:no-underline focus-visible:underline-offset-0",
+    ]}
+  >
+    <Heading transition:name={toTransitionName(id)}>
+      {title}
+    </Heading>
+  </a>
+  <div class="flex flex-wrap items-center gap-x-4">
+    <Datetime {...props} />
+    <span
+      class="bg-brand-teal text-brand-charcoal rounded-full px-3 py-0.5 text-xs font-medium"
+    >
+      {categoryName}
+    </span>
+  </div>
+  <p>{description}</p>
+</li>
