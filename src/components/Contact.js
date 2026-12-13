@@ -33,13 +33,9 @@ const Contact = () => {
           return "Please enter a valid email address";
         }
         break;
-      case "message":
-        if (value.length < 10) {
-          return "Message must be at least 10 characters long";
-        }
-        break;
       case "name":
-        // 名字欄位只需要非空檢查，已經在上面完成
+      case "message":
+        // 名字與訊息欄位只需要非空檢查，已經在上面完成
         break;
       default:
         // 處理其他未預期的欄位名稱
@@ -89,6 +85,8 @@ const Contact = () => {
       .send("service_3hnyvj9", "template_90gzqto", {
         from_name: formData.name,
         from_email: formData.email,
+        // EmailJS 範本的 Reply To 使用 {{reply_to}}
+        reply_to: formData.email,
         message: formData.message,
         to_name: "Ting-Chen Yen",
         sent_date: new Date().toLocaleString(),
@@ -96,12 +94,16 @@ const Contact = () => {
       .then((response) => {
         setStatus("success");
         setFormData({ name: "", email: "", message: "" });
-        setTimeout(() => setStatus(""), 5000);
+        // 只清掉成功訊息，避免蓋掉之後出現的錯誤訊息
+        setTimeout(
+          () => setStatus((current) => (current === "success" ? "" : current)),
+          5000
+        );
       })
       .catch((error) => {
         console.error("Email error:", error);
+        // 錯誤訊息不自動消失，讓訪客有時間點選 Email 連結
         setStatus("error");
-        setTimeout(() => setStatus(""), 5000);
       });
   };
 
@@ -324,7 +326,7 @@ const Contact = () => {
                           : "border-gray-300 focus:border-blue-500 focus:ring-blue-500"
                       } 
                       dark:bg-gray-700 dark:border-gray-600 dark:text-white`}
-                    placeholder="Enter your message (minimum 10 characters)"
+                    placeholder="Enter your message"
                   />
                   {errors.message && (
                     <p className="mt-1 text-sm text-red-500">
@@ -354,7 +356,14 @@ const Contact = () => {
                 )}
                 {status === "error" && (
                   <div className="text-red-500 text-center mt-2">
-                    Failed to send message. Please try again.
+                    Failed to send message. Please email me directly at{" "}
+                    <a
+                      href="mailto:tingchen.yen123@gmail.com"
+                      className="underline"
+                    >
+                      tingchen.yen123@gmail.com
+                    </a>
+                    .
                   </div>
                 )}
               </form>
