@@ -42,7 +42,7 @@ const Hero = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            I'm a dual Master's student specializing in Cloud and Network
+            I'm a dual Master's graduate specializing in Cloud and Network
             Infrastructures, with a passion for leveraging cloud technologies to
             build impactful, user-friendly web applications.
           </motion.p>

@@ -48,8 +48,8 @@ const About = () => {
               <p className="text-lg text-gray-600 dark:text-gray-300">
                 My journey began in Taiwan 🇹🇼, where I studied Information
                 Management, and it's taken me to France 🇫🇷 and Finland 🇫🇮, where
-                I'm pursuing a dual Master's in Cloud and Network
-                Infrastructures at Aalto University and Rennes of University.
+                I completed a dual Master's in Cloud and Network
+                Infrastructures at Aalto University and University of Rennes.
               </p>
               <p className="text-lg text-gray-600 dark:text-gray-300">
                 I'm interested in cloud computing, distributed systems, and
