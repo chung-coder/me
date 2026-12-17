@@ -5,7 +5,6 @@ pubDatetime: 2026-12-17
 category: "Life"
 tags:
   - Welcome
-  - Blog
 ---
 
 Hello World!
@@ -13,6 +12,8 @@ Hello World!
 This is one of the first lines of code that many beginners write when learning programming. It is also the first line of my blog.
 
 Thank you for opening this article, and welcome to my blog!
+
+<br>
 
 In a world where information is easy to find and everyone can share content online, creating content has always been something I wanted to try.
 
@@ -25,6 +26,8 @@ Since I still want to share my knowledge, experiences, and thoughts, why not bri
 Written content can be saved, easily searched, and used to explain things in more detail.
 
 And that's how this blog was born.
+
+<br>
 
 In this space, I want to share what I learn about technology, my reading notes, and my life experiences. I don't want to record only my successes. I also want to share the challenges I face, the mistakes I make, and the questions I haven't found answers to yet.
 
@@ -42,6 +45,8 @@ I hope that one day, I can look back and see how much I have grown.
 
 Perhaps the way I understand something today will be very different from how I see it at another stage of my life.
 
+<br>
+
 I believe that the only way to get better is to start.
 
 As I graduate from my master's degree and begin a new chapter of my life, I have decided to start this blog.
@@ -51,5 +56,7 @@ You don't have to wait until you become an expert to start sharing.
 Instead, learn to accept that things won't always be perfect, and allow yourself to keep learning and growing.
 
 I hope that when I look back in the future, I will be able to see how far I have come. I also hope this blog can be a place where both you and I can continue to explore, learn, and grow.
+
+<br>
 
 Hello World!
