@@ -3,21 +3,12 @@ import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
 
 const Skills = () => {
-  const certifications = [
-    "Google Professional Cloud Network Engineer",
-    "Google Professional Cloud Architect",
-    "Google Professional Cloud Developer",
-    "Certified Kubernetes Administrator (CKA)",
-  ];
-
   const skills = [
     { name: "GCP", icon: "/images/icons/gcp.svg" },
     { name: "Azure", icon: "/images/icons/azure.png" },
     { name: "Kubernetes", icon: "/images/icons/kubernetes.png" },
-    { name: "AWS", icon: "/images/icons/aws.svg" },
     { name: "Java", icon: "/images/icons/java.png" },
     { name: "Python", icon: "/images/icons/python.svg" },
-    { name: "C++", icon: "/images/icons/cpp.svg" },
     { name: "Django", icon: "/images/icons/django.svg" },
     { name: "JavaScript", icon: "/images/icons/javascript.png" },
     { name: "React", icon: "/images/icons/react.png" },
@@ -52,22 +43,6 @@ const Skills = () => {
               </span>
             </div>
           ))}
-        </div>
-
-        <div className="mt-16 text-center">
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-            Certifications
-          </h3>
-          <div className="flex flex-wrap justify-center gap-3">
-            {certifications.map((cert, index) => (
-              <span
-                key={index}
-                className="px-4 py-2 text-sm sm:text-base bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full"
-              >
-                {cert}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </div>

@@ -10,23 +10,23 @@ const Projects = () => {
       description:
         "An AI-powered platform helping elementary students improve Chinese writing skills through:",
       keyPoints: [
-        "Interactive GPT-4o conversations for real-time feedback",
-        "Personalized writing suggestions powered by the GPT-4o API",
+        "Interactive GPT-4 conversations for real-time feedback",
         "Progress tracking with diary statistics",
+        "Personalized writing prompts and guidance",
       ],
       image: "/images/projects/writing.jpg",
       imagePosition: "center",
-      technologies: ["React", "Django", "MySQL", "GPT-4o API"],
+      technologies: ["React", "Django", "MySQL"],
       githubLink: "https://github.com/chung-coder/writingCompanion",
     },
     {
       title: "Mini Text Editor",
       description:
-        "A feature-rich Java text editor built with design patterns:",
+        "A command-line text editor built with design patterns featuring:",
       keyPoints: [
-        "Command and Memento patterns for a modular, maintainable architecture",
-        "Text operations with undo/redo and command recording/replay",
-        "UML-documented design and 50+ unit tests covering core features",
+        "Essential text operations (copy, cut, paste)",
+        "Undo/Redo functionality",
+        "Command recording and replay",
       ],
       image: "/images/projects/editor.jpg",
       imagePosition: "center",
@@ -50,16 +50,15 @@ const Projects = () => {
     },
     {
       title: "Talkversity",
-      description: "An AI-powered training app that analyzes:",
+      description: "An AI-powered presentation preparation tool that analyzes:",
       keyPoints: [
+        "Voice patterns and tone",
         "Facial expressions",
-        "Vocal patterns and tone",
-        "Semantic content and delivery",
-        "Winner, 2021 Asia Pacific ICT Alliance Awards",
+        "Speech content and delivery",
       ],
       image: "/images/projects/talkversity.jpg",
       imagePosition: "center",
-      technologies: ["React Native", "JavaScript", "Adobe XD"],
+      technologies: ["React", "JavaScript"],
       liveLink: "https://youtu.be/AxzI3nR-iVY?si=6XPdbpXi9bdXl6yT",
       // githubLink: "https://github.com/chung-coder/Talkversity"
     },

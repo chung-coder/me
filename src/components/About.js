@@ -89,26 +89,29 @@ const About = () => {
               <div className="relative pl-6 border-l-2 border-primary">
                 <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] top-2"></div>
                 <h4 className="font-medium text-gray-900 dark:text-white text-lg">
-                  Master's in Cloud and Network Infrastructure
+                  Master of Computer Science
+                </h4>
+                <h4 className="font-medium text-gray-900 dark:text-white text-lg">
+                  Specializing in Cloud and Network Infrastructures
                 </h4>
                 <p className="text-gray-600 dark:text-gray-400 mt-1">
-                  EIT Digital • Université de Rennes → Aalto University
+                  Aalto University • Université de Rennes
                 </p>
                 <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">
-                  Sep 2024 - Dec 2026
+                  2024-2026
                 </p>
               </div>
 
               <div className="relative pl-6 border-l-2 border-primary">
                 <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] top-2"></div>
                 <h4 className="font-medium text-gray-900 dark:text-white text-lg">
-                  Bachelor of Business Administration in Information Management
+                  Bachelor of Information Management
                 </h4>
                 <p className="text-gray-600 dark:text-gray-400 mt-1">
                   National Central University
                 </p>
                 <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">
-                  Sep 2018 - Jan 2023 • CGPA 3.91/4.3
+                  2018-2023
                 </p>
               </div>
             </div>
