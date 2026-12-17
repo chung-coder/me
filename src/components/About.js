@@ -6,6 +6,14 @@ import "react-lazy-load-image-component/src/effects/blur.css";
 const About = () => {
   const experiences = [
     {
+      company: "Amazon",
+      companyLink: "https://www.aboutamazon.com/",
+      location: "Luxembourg",
+      position: "Software Engineer Intern",
+      period: "Feb 2026 - Apr 2026",
+      technologies: ["Java", "AWS Lambda"],
+    },
+    {
       company: "Cloud Mile Inc.",
       companyLink: "https://mile.cloud/",
       location: "Taiwan",
@@ -81,29 +89,26 @@ const About = () => {
               <div className="relative pl-6 border-l-2 border-primary">
                 <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] top-2"></div>
                 <h4 className="font-medium text-gray-900 dark:text-white text-lg">
-                  Master of Computer Science
-                </h4>
-                <h4 className="font-medium text-gray-900 dark:text-white text-lg">
-                  Specializing in Cloud and Network Infrastructures
+                  Master's in Cloud and Network Infrastructure
                 </h4>
                 <p className="text-gray-600 dark:text-gray-400 mt-1">
-                  Aalto University • Université de Rennes
+                  EIT Digital • Université de Rennes → Aalto University
                 </p>
                 <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">
-                  2024-2026
+                  Sep 2024 - Dec 2026
                 </p>
               </div>
 
               <div className="relative pl-6 border-l-2 border-primary">
                 <div className="absolute w-3 h-3 bg-primary rounded-full -left-[7px] top-2"></div>
                 <h4 className="font-medium text-gray-900 dark:text-white text-lg">
-                  Bachelor of Information Management
+                  Bachelor of Business Administration in Information Management
                 </h4>
                 <p className="text-gray-600 dark:text-gray-400 mt-1">
                   National Central University
                 </p>
                 <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">
-                  2018-2023
+                  Sep 2018 - Jan 2023 • CGPA 3.91/4.3
                 </p>
               </div>
             </div>
