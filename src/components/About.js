@@ -6,6 +6,14 @@ import "react-lazy-load-image-component/src/effects/blur.css";
 const About = () => {
   const experiences = [
     {
+      company: "Amazon",
+      companyLink: "https://www.aboutamazon.com/",
+      location: "Luxembourg",
+      position: "Software Engineer Intern",
+      period: "Feb 2026 - Apr 2026",
+      technologies: ["Java", "AWS Lambda"],
+    },
+    {
       company: "Cloud Mile Inc.",
       companyLink: "https://mile.cloud/",
       location: "Taiwan",
