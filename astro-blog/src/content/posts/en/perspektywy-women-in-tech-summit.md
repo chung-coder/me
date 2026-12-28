@@ -16,6 +16,7 @@ The event offers many kinds of activities. Besides Tech Talks, there are pre-eve
 
 ![Women in Tech Summit Event](../../../assets/images/summit.jpg)
 
+<br>
 
 #### Joining the Women in Tech Community in Europe
 
@@ -27,6 +28,8 @@ Many well-known international companies took part, including Google, Amazon, Eri
 
 In addition to the technical talks, many companies had HR and hiring teams at their booths. Visitors could ask about job openings, learn how the hiring process works and talk with recruiters face to face. For students looking for internships abroad, this was a very valuable opportunity.
 
+<br>
+
 #### From Networking to an Internship at Amazon
 
 At this event, I not only learned about technology but also made an effort to talk with companies. I asked HR staff about job openings and sent out quite a few résumés.
@@ -34,6 +37,8 @@ At this event, I not only learned about technology but also made an effort to ta
 Luckily, one of these conversations led to something I did not expect. Through this event, I got in contact with Amazon HR. Later, my résumé was accepted, I went through the interview process, and I finally got an internship at Amazon.
 
 This taught me that networking is more than adding people on LinkedIn or making new friends. It is about taking the first step to let others know you, and showing your experience and skills at the right time. Sometimes, one conversation can open a door that you never expected.
+
+<br>
 
 #### Enjoying What You Do Matters More Than Chasing Success
 
@@ -51,6 +56,8 @@ I believe that when people truly enjoy their work and keep putting time and pass
 
 I may not have a clear answer about my career yet. However, I am now more sure about what to do next: make good use of my strengths and enjoy every chance to learn, try and grow.
 
+<br>
+
 #### What I Learned About the Tech Industry in Poland
 
 Overall, traveling to Warsaw, Poland, for the Women in Tech Summit was well worth it.
@@ -62,6 +69,8 @@ I was impressed that many companies there could communicate in English and did n
 However, I also learned that salaries in Poland are still lower than in some Western and Northern European countries. After thinking about salary, living conditions and future career growth, I feel that if I can choose where to work in the future, going back to Taiwan may suit me better than working in Poland.
 
 This experience introduced me to the Women in Tech community in Europe. It also showed me that international career opportunities may be closer than I had imagined. At that time, I was still exploring the idea of working abroad, so these two days became an unforgettable part of my life as a student overseas.
+
+<br>
 
 #### Event Highlights
 

@@ -11,19 +11,23 @@ Perspektywy Women in Tech Summit 是由波蘭 Perspektywy 教育基金會主辦�
 
 活動內容相當豐富，除了技術研討會（Tech Talks）之外，也包含 Pre-event、Mentoring Sessions、Workshops 等不同形式的交流活動。現場還有來自各大企業的攤位，因此不僅是一場技術知識交流的平台，也是一個大型的國際職涯博覽會。
 
-#### 走進歐洲 Women in Tech 社群
-
-當初是在社群平台上偶然看到這場 Women in Tech 活動，發現只要是 STEM 或科技相關科系的學生，就有機會申請免費學生門票。身為學生的我，當然毫不猶豫地報名參加了！
-
 ![會場：Warszawskie Centrum EXPO XXI](../../../assets/images/summit.jpg)
 
 *會場：Warszawskie Centrum EXPO XXI*
+
+<br>
+
+#### 走進歐洲 Women in Tech 社群
+
+當初是在社群平台上偶然看到這場 Women in Tech 活動，發現只要是 STEM 或科技相關科系的學生，就有機會申請免費學生門票。身為學生的我，當然毫不猶豫地報名參加了！
 
 這次活動為期兩天，我在不同會場之間奔波，希望盡可能把握機會，接觸不同領域的知識與產業資訊。除了參加 Workshop 和 Tech Talks，我也積極把握現場的 Networking 機會，與不同公司的代表交流，並交換 LinkedIn 聯絡資訊。
 
 這場活動吸引了許多國際知名企業參與，包括 Google、Amazon、Ericsson、JetBrains、P&G、Snowflake、Capgemini、Accenture、Goldman Sachs 等等。
 
 現場除了技術分享，也有許多企業的招募團隊（HR）設置攤位，可以直接詢問職缺資訊、了解公司的招聘流程，甚至與招募人員面對面交流。對於正在尋找海外實習機會的學生來說，這是非常難得的機會。
+
+<br>
 
 #### 從 Networking 到 Amazon 實習機會
 
@@ -32,6 +36,8 @@ Perspektywy Women in Tech Summit 是由波蘭 Perspektywy 教育基金會主辦�
 很幸運地，其中一次交流為我帶來了意想不到的收穫，透過這場活動，我獲得了 Amazon HR 的聯繫，後續順利通過履歷審查並進入面試流程，最終也如願取得進入 Amazon 實習的機會。
 
 這讓我深刻體會到，Networking 不只是交換 LinkedIn 或認識新朋友，更重要的是主動讓別人認識自己，並且在適當的時機展現自己的經歷與能力。有時候，一次主動的交流，就可能為自己開啟一扇原本沒有預期到的機會之門。
+
+<br>
 
 #### 比起追求成功，更重要的是享受正在做的事情
 
@@ -49,6 +55,8 @@ Perspektywy Women in Tech Summit 是由波蘭 Perspektywy 教育基金會主辦�
 
 或許現階段的我還沒有明確的職涯答案，但至少我更確信，接下來要做的事情，就是專注發揮自己的優勢，享受每一次學習、嘗試與成長的過程。
 
+<br>
+
 #### 我對波蘭科技產業的觀察
 
 總體而言，這次特地前往波蘭華沙參加 Women in Tech Summit，是一趟非常值得的經歷。
@@ -60,6 +68,8 @@ Perspektywy Women in Tech Summit 是由波蘭 Perspektywy 教育基金會主辦�
 不過，透過這次交流，我也了解到波蘭的薪資水平相較於部分西歐與北歐國家仍有一定差距。考量薪資、生活環境與未來職涯發展等因素，我個人認為，如果未來有機會選擇工作地點，比起在波蘭就業，回到台灣發展或許是更適合自己的選擇。
 
 這次經驗不只讓我認識了歐洲的 Women in Tech 社群，也讓我看見國際職涯機會其實可能比想像中更接近。對當時還在探索海外職涯方向的我來說，這兩天的經歷，無疑是留學生活中非常難忘的一部分。
+
+<br>
 
 #### 活動花絮
 
