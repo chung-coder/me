@@ -3,6 +3,9 @@ title: "走進歐洲 Women in Tech 社群：我在波蘭參加 Perspektywy Women
 pubDatetime: 2026-12-28T12:00:00+08:00
 category: "Life"
 description: "記錄華沙 Women in Tech Summit 的兩天：從 Networking 到 Amazon 實習機會，以及我對職涯發展和波蘭科技產業的觀察。"
+tags:
+  - Women in Tech
+  - Networking
 ---
 
 #### Perspektywy Women in Tech Summit 是什麼？
