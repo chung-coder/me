@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # pagefind
 public/pagefind
+
+# original iPhone photos
+*.HEIC
+*.heic
